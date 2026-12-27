@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seeded — Today’s sow list prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #102016;
+      --ink: #f4ffe8;
+      --muted: #c5d7b8;
+      --card: #1b3322;
+      --leaf: #d6f26a;
+      --btn: #d6f26a;
+      --btn-ink: #102016;
+      --warn: #ffb087;
+      --line: #2f4d38;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f7ea;
+      --ink: #122016;
+      --muted: #3d5344;
+      --card: #ffffff;
+      --leaf: #215c3a;
+      --btn: #215c3a;
+      --btn-ink: #ffffff;
+      --warn: #8a3b12;
+      --line: #c9d7c0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    .banner {
+      background: #000;
+      color: #d6f26a;
+      font-size: .8rem;
+      padding: .45rem 1rem;
+      text-align: center;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: min(560px, calc(100% - 1.4rem));
+      margin: .8rem auto 0;
+    }
+    .brand { color: var(--leaf); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+    .theme-toggle {
+      width: 3rem; height: 3rem; border-radius: 999px;
+      border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+    }
+    .theme-toggle svg { width: 1.3rem; height: 1.3rem; display: block; margin: 0 auto; }
+    main { width: min(560px, calc(100% - 1.4rem)); margin: 1rem auto 5.5rem; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(2.1rem, 9vw, 3.2rem); line-height: 1.05; }
+    .lede, .help, .sci { color: var(--muted); line-height: 1.45; }
+    .lede { font-size: 1.15rem; margin: 0 0 1rem; }
+    label { display: block; font-weight: 800; font-size: 1.05rem; margin-bottom: .4rem; }
+    input {
+      width: 100%; min-height: 3.4rem; font: inherit; font-size: 1.25rem;
+      padding: .7rem .9rem; border-radius: .8rem; border: 2px solid var(--line);
+      background: var(--card); color: var(--ink);
+    }
+    button.primary {
+      width: 100%; min-height: 3.4rem; margin-top: .8rem; border: 0; border-radius: .8rem;
+      background: var(--btn); color: var(--btn-ink); font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    }
+    .error { color: var(--warn); font-weight: 800; }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+    .chip, .back, .ghost {
+      min-height: 2.8rem; padding: .45rem .8rem; border-radius: .7rem;
+      border: 2px solid var(--line); background: var(--card); color: var(--ink);
+      font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .frost-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1rem 0;
+    }
+    .frost-strip div {
+      background: var(--card); border: 2px solid var(--line); border-radius: .9rem; padding: .8rem;
+    }
+    .frost-strip dt { color: var(--muted); font-size: .85rem; }
+    .frost-strip dd { margin: .2rem 0 0; font-size: 1.45rem; font-weight: 800; }
+    .sow-card, .plant-row {
+      display: grid; gap: .15rem; width: 100%; text-align: left;
+      background: var(--card); border: 2px solid var(--line); border-radius: 1rem;
+      padding: 1rem; margin: 0 0 .7rem; color: inherit; font: inherit; cursor: pointer; min-height: 4.4rem;
+    }
+    .sow-card { border-color: var(--leaf); }
+    .name { font-size: 1.35rem; font-weight: 800; }
+    .sci { font-style: italic; }
+    .action { font-size: 1.15rem; font-weight: 800; color: var(--leaf); }
+    details { background: var(--card); border: 2px solid var(--line); border-radius: 1rem; padding: .4rem .8rem 0.8rem; margin: .8rem 0; }
+    summary { min-height: 2.8rem; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+    .windows { list-style: none; padding: 0; margin: 1rem 0; }
+    .windows li {
+      background: var(--card); border: 2px solid var(--line); border-radius: 1rem;
+      padding: 1rem; margin-bottom: .7rem;
+    }
+    .windows strong { display: block; font-size: 1.05rem; color: var(--muted); }
+    .windows span { display: block; font-size: 1.6rem; font-weight: 800; margin-top: .2rem; }
+    .dock {
+      position: sticky; bottom: 0; padding: .7rem 0 1rem;
+      background: linear-gradient(transparent, var(--bg) 30%);
+    }
+    .hidden { display: none; }
+    @media (max-width: 420px) { .frost-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">SAMPLE prototype · Phone in the garden · not the live site</div>
+  <header>
+    <a class="brand" href="index.html">Seeded</a>
+    <button class="theme-toggle" type="button" id="theme" aria-label="Switch to light theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.3 3.2a8.8 8.8 0 1 0 6.5 14.7 7.2 7.2 0 0 1-6.5-14.7Z"/></svg>
+    </button>
+  </header>
+  <main>
+    <section id="entry">
+      <h1>What can I sow today?</h1>
+      <p class="lede">Enter your code. Seeded shows today’s open windows first, in type you can read in sunlight.</p>
+      <form id="form">
+        <label for="code">US ZIP or Canadian postal code</label>
+        <input id="code" type="text" autocomplete="postal-code" spellcheck="false" placeholder="02108 or M5V 2T6">
+        <p class="help">ZIP+4 is fine. Canadian postal codes need all six characters.</p>
+        <p class="error hidden" id="error" role="alert"></p>
+        <button class="primary" type="submit">Show today’s list</button>
+      </form>
+      <div class="chips">
+        <button class="chip" type="button" data-code="02108">SAMPLE Boston 02108</button>
+        <button class="chip" type="button" data-code="M5V 2T6">SAMPLE Canada</button>
+        <button class="chip" type="button" data-code="">Empty</button>
+        <button class="chip" type="button" data-code="M5V">Partial postal</button>
+        <button class="chip" type="button" data-code="00000">Frost unavailable</button>
+      </div>
+    </section>
+
+    <section id="loading" class="hidden">
+      <h1>Checking the garden date…</h1>
+      <p class="lede">Finding frost dates for this place.</p>
+    </section>
+
+    <section id="calendar" class="hidden">
+      <p class="help" id="meta"></p>
+      <h1 id="place"></h1>
+      <p class="lede">SAMPLE date: March 10, 2026. Sow these now.</p>
+      <dl class="frost-strip" id="frost"></dl>
+      <div id="today-list"></div>
+      <details>
+        <summary>Coming up</summary>
+        <div id="upcoming"></div>
+      </details>
+      <details>
+        <summary>Already passed</summary>
+        <div id="past"></div>
+      </details>
+      <div class="dock">
+        <button class="primary" type="button" id="change">Change location</button>
+      </div>
+    </section>
+
+    <section id="plant" class="hidden">
+      <button class="back" type="button" id="back-list">Back to today’s list</button>
+      <h1 id="plant-name"></h1>
+      <p class="sci" id="plant-sci"></p>
+      <p id="plant-tags"></p>
+      <ul class="windows" id="plant-windows"></ul>
+    </section>
+  </main>
+  <script>
+    const SAMPLE_TODAY = "2026-03-10";
+    const PLANTS = [
+      { id: "lettuce-black-simpson", name: "Lettuce, Black Simpson", sci: "Lactuca sativa", frost: "Frost-tolerant", draft: false, windows: [
+        { kind: "Indoor Start", start: "January 31", end: "February 14", from: "2026-01-31", to: "2026-02-14" },
+        { kind: "Direct Sow", start: "March 7", end: "March 14", from: "2026-03-07", to: "2026-03-14" },
+        { kind: "Transplant", start: "March 7", end: "March 14", from: "2026-03-07", to: "2026-03-14" }
+      ]},
+      { id: "spinach-giant-noble", name: "Spinach, Giant Noble", sci: "Spinacia oleracea", frost: "Frost-tolerant", draft: false, windows: [
+        { kind: "Indoor Start", start: "January 10", end: "February 14", from: "2026-01-10", to: "2026-02-14" },
+        { kind: "Direct Sow", start: "February 21", end: "March 14", from: "2026-02-21", to: "2026-03-14" },
+        { kind: "Transplant", start: "February 21", end: "March 14", from: "2026-02-21", to: "2026-03-14" }
+      ]},
+      { id: "radish-cherry-belle", name: "Radish, Cherry Belle", sci: "Raphanus sativus", frost: "Frost-tolerant", draft: false, windows: [
+        { kind: "Direct Sow", start: "March 7", end: "March 21", from: "2026-03-07", to: "2026-03-21" }
+      ]},
+      { id: "carrot-danvers", name: "Carrot, Danvers", sci: "Daucus carota", frost: "Frost-tolerant", draft: false, windows: [
+        { kind: "Direct Sow", start: "March 7", end: "March 21", from: "2026-03-07", to: "2026-03-21" }
+      ]},
+      { id: "tomato-roma", name: "Tomato, Roma", sci: "Solanum lycopersicum", frost: "Frost-sensitive", draft: false, windows: [
+        { kind: "Indoor Start", start: "February 14", end: "March 7", from: "2026-02-14", to: "2026-03-07" },
+        { kind: "Transplant", start: "April 11", end: "April 18", from: "2026-04-11", to: "2026-04-18" }
+      ]},
+      { id: "kale-black-magic", name: "Kale, Black Magic", sci: "Brassica oleracea", frost: "Frost-tolerant", draft: true, windows: [
+        { kind: "Indoor Start", start: "February 7", end: "February 21", from: "2026-02-07", to: "2026-02-21" },
+        { kind: "Transplant", start: "March 21", end: "March 21", from: "2026-03-21", to: "2026-03-21" }
+      ]},
+      { id: "bean-bush-jade", name: "Bean, Bush Jade", sci: "Phaseolus vulgaris", frost: "Frost-sensitive", draft: false, windows: [
+        { kind: "Direct Sow", start: "April 4", end: "April 4", from: "2026-04-04", to: "2026-04-04" }
+      ]},
+      { id: "cucumber-tendergreen", name: "Cucumber, Tendergreen", sci: "Cucumis sativus", frost: "Frost-sensitive", draft: false, windows: [
+        { kind: "Indoor Start", start: "March 14", end: "March 28", from: "2026-03-14", to: "2026-03-28" },
+        { kind: "Direct Sow", start: "April 18", end: "April 18", from: "2026-04-18", to: "2026-04-18" },
+        { kind: "Transplant", start: "April 11", end: "April 18", from: "2026-04-11", to: "2026-04-18" }
+      ]},
+      { id: "peas-sugar-snap", name: "Peas, Sugar Snap", sci: "Pisum sativum", frost: "Frost-tolerant", draft: false, windows: [
+        { kind: "Direct Sow", start: "February 21", end: "March 7", from: "2026-02-21", to: "2026-03-07" }
+      ]},
+      { id: "dandelion-true", name: "Dandelion, True", sci: "Taraxacum officinale", frost: "Frost-tolerant", draft: true, windows: [] }
+    ];
+    const US_ZIP = /^(\d{5})(?:-(\d{4}))?$/;
+    const CA_POSTAL = /^([ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z])[ -]?(\d[ABCEGHJ-NPRSTV-Z]\d)$/i;
+    const CA_FSA = /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]$/i;
+    function show(id) { ["entry","loading","calendar","plant"].forEach((n) => document.getElementById(n).classList.toggle("hidden", n !== id)); }
+    function openWindows(p) { return p.windows.filter((w) => SAMPLE_TODAY >= w.from && SAMPLE_TODAY <= w.to); }
+    function statusOf(p) {
+      if (!p.windows.length) return "none";
+      if (openWindows(p).length) return "open";
+      if (p.windows.some((w) => SAMPLE_TODAY < w.from)) return "upcoming";
+      return "past";
+    }
+    function range(w) { return w.start === w.end ? w.start : w.start + " – " + w.end; }
+    function parse(raw) {
+      const input = (raw || "").trim();
+      if (!input) return { ok: false, error: "Enter a US ZIP code or Canadian postal code." };
+      if (US_ZIP.test(input)) return { ok: true, country: "US", input, lookup: input.slice(0, 5) };
+      if (CA_FSA.test(input.replace(/\s+/g, ""))) return { ok: false, error: "Enter the full Canadian postal code, including the last three characters." };
+      const ca = input.match(CA_POSTAL);
+      if (ca) return { ok: true, country: "CA", input: ca[1].toUpperCase() + " " + ca[2].toUpperCase(), lookup: ca[1].toUpperCase() };
+      return { ok: false, error: "Enter a 5-digit US ZIP code or a full Canadian postal code." };
+    }
+    function resolve(parsed) {
+      if (parsed.lookup === "02108") return { place: "Boston, MA", codeLabel: "ZIP " + parsed.lookup, frost: true, spring: "April 4", fall: "November 9" };
+      if (parsed.country === "CA" && parsed.lookup === "M5V") return { place: "Toronto, ON (SAMPLE)", codeLabel: parsed.input, frost: true, spring: "SAMPLE May 9", fall: "SAMPLE October 12" };
+      if (parsed.lookup === "00000") return { place: "SAMPLE place, US", codeLabel: "ZIP 00000", frost: false };
+      return { error: parsed.country === "US" ? "We could not find that ZIP code in the United States." : "We could not find that postal code in Canada." };
+    }
+    let current = null;
+    function card(plant, openOnly) {
+      const wins = openOnly ? openWindows(plant) : plant.windows;
+      const action = !current.frost ? "Frost dates unavailable" : (wins[0] ? wins.map((w) => w.kind).join(" · ") : "No window yet");
+      return "<button class='" + (openOnly ? "sow-card" : "plant-row") + "' type='button' data-id='" + plant.id + "'><span class='name'>" + plant.name + "</span><span class='sci'>" + plant.sci + "</span><span class='action'>" + action + "</span>" + (plant.draft ? "<span>Draft window</span>" : "") + "</button>";
+    }
+    function bind() { document.querySelectorAll("[data-id]").forEach((btn) => btn.addEventListener("click", () => openPlant(btn.dataset.id))); }
+    function render(result) {
+      current = result;
+      document.getElementById("place").textContent = result.place;
+      document.getElementById("meta").textContent = result.codeLabel;
+      document.getElementById("frost").innerHTML = result.frost
+        ? "<div><dt>Last spring frost</dt><dd>" + result.spring + "</dd></div><div><dt>First fall frost</dt><dd>" + result.fall + "</dd></div>"
+        : "<div><dt>Frost dates</dt><dd>Unavailable</dd></div>";
+      if (!result.frost) {
+        document.getElementById("today-list").innerHTML = "<p class='help'>This SAMPLE place has no official frost dates, so Seeded cannot say what to sow today.</p>" + PLANTS.map((p) => card(p, false)).join("");
+        document.getElementById("upcoming").innerHTML = "";
+        document.getElementById("past").innerHTML = "";
+      } else {
+        const today = PLANTS.filter((p) => statusOf(p) === "open");
+        document.getElementById("today-list").innerHTML = today.length ? today.map((p) => card(p, true)).join("") : "<p class='help'>Nothing is open to sow on this SAMPLE date.</p>";
+        document.getElementById("upcoming").innerHTML = PLANTS.filter((p) => statusOf(p) === "upcoming" || statusOf(p) === "none").map((p) => card(p, false)).join("");
+        document.getElementById("past").innerHTML = PLANTS.filter((p) => statusOf(p) === "past").map((p) => card(p, false)).join("");
+      }
+      bind();
+    }
+    function openPlant(id) {
+      const plant = PLANTS.find((p) => p.id === id);
+      document.getElementById("plant-name").textContent = plant.name;
+      document.getElementById("plant-sci").textContent = plant.sci;
+      document.getElementById("plant-tags").textContent = plant.frost + (plant.draft ? " · Draft window" : "");
+      const list = document.getElementById("plant-windows");
+      if (!current.frost) list.innerHTML = "<li><strong>Windows</strong><span>Need frost dates</span></li>";
+      else if (!plant.windows.length) list.innerHTML = "<li><strong>Windows</strong><span>None sourced yet</span></li>";
+      else list.innerHTML = plant.windows.map((w) => "<li><strong>" + w.kind + "</strong><span>" + range(w) + "</span></li>").join("");
+      show("plant");
+    }
+    document.getElementById("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const parsed = parse(document.getElementById("code").value);
+      const error = document.getElementById("error");
+      if (!parsed.ok) { error.textContent = parsed.error; error.classList.remove("hidden"); return; }
+      error.classList.add("hidden");
+      show("loading");
+      setTimeout(() => {
+        const result = resolve(parsed);
+        if (result.error) { error.textContent = result.error; error.classList.remove("hidden"); show("entry"); return; }
+        render(result); show("calendar");
+      }, 450);
+    });
+    document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
+      document.getElementById("code").value = chip.dataset.code;
+      document.getElementById("form").requestSubmit();
+    }));
+    document.getElementById("change").onclick = () => show("entry");
+    document.getElementById("back-list").onclick = () => show("calendar");
+    const moon = document.getElementById("theme").innerHTML;
+    const sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2"/><path d="M12 19.3v2.2"/><path d="M2.5 12h2.2"/><path d="M19.3 12h2.2"/><path d="M5.1 5.1l1.6 1.6"/><path d="M17.3 17.3l1.6 1.6"/><path d="M18.9 5.1l-1.6 1.6"/><path d="M6.7 17.3l-1.6 1.6"/></g></svg>';
+    document.getElementById("theme").onclick = () => {
+      const light = document.documentElement.dataset.theme === "light";
+      document.documentElement.dataset.theme = light ? "" : "light";
+      document.getElementById("theme").innerHTML = light ? moon : sun;
+      document.getElementById("theme").setAttribute("aria-label", light ? "Switch to light theme" : "Switch to dark theme");
+    };
+  </script>
+</body>
+</html>
