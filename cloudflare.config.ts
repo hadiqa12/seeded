@@ -5,6 +5,7 @@ export default defineConfig({
     name: "seeded",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-25",
+    domains: ["seeded.quietudegarden.com"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
