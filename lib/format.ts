@@ -41,6 +41,21 @@ function localeFor(country: Country): string {
   return country === "CA" ? "en-CA" : "en-US";
 }
 
+const SHORT_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
 export function formatLongDate(isoDate: string, country: Country): string {
   return new Intl.DateTimeFormat(localeFor(country), {
     month: "long",
@@ -48,6 +63,11 @@ export function formatLongDate(isoDate: string, country: Country): string {
     year: "numeric",
     timeZone: "UTC",
   }).format(parseIsoDate(isoDate));
+}
+
+export function formatShortDate(isoDate: string): string {
+  const date = parseIsoDate(isoDate);
+  return `${SHORT_MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
 
 export function formatMonthDay(monthDay: string, country: Country): string {
@@ -61,4 +81,9 @@ export function formatMonthDay(monthDay: string, country: Country): string {
 export function formatWindowRange(start: string, end: string, country: Country): string {
   if (start === end) return formatLongDate(start, country);
   return `${formatLongDate(start, country)} – ${formatLongDate(end, country)}`;
+}
+
+export function formatShortWindowRange(start: string, end: string): string {
+  if (start === end) return formatShortDate(start);
+  return `${formatShortDate(start)} – ${formatShortDate(end)}`;
 }

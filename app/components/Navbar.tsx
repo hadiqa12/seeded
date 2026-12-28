@@ -9,27 +9,39 @@ function withQuery(path: string, searchParams: URLSearchParams): string {
   return query ? `${path}?${query}` : path;
 }
 
+const LINKS = [
+  { href: "/calendar", label: "Calendar" },
+  { href: "/seeds", label: "Add Seeds" },
+  { href: "/weather", label: "Weather" },
+] as const;
+
 export function Navbar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const params = new URLSearchParams(searchParams.toString());
-  const calendarActive = pathname === "/calendar";
 
   return (
     <header className="navbar">
       <div className="navbar-inner">
         <Link className="navbar-brand" href={withQuery("/", params)}>
+          <img className="navbar-logo" src="/logo.png" alt="" width={28} height={108} />
           Seeded
         </Link>
         <div className="navbar-actions">
           <nav aria-label="Main">
-            <Link
-              className={calendarActive ? "navbar-link active" : "navbar-link"}
-              href={withQuery("/calendar", params)}
-              aria-current={calendarActive ? "page" : undefined}
-            >
-              Calendar
-            </Link>
+            {LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  className={active ? "navbar-link active" : "navbar-link"}
+                  href={withQuery(link.href, params)}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
           <ThemeToggle />
         </div>

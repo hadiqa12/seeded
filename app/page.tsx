@@ -38,6 +38,12 @@ function PlantGroup({
         {plantStatusLabel(status)}
         <span>{plants.length}</span>
       </h2>
+      {status === "too-short" ? (
+        <p className="help">
+          The frost-free season here is too short for these plants. Seeded does not invent a later
+          date.
+        </p>
+      ) : null}
       <ul>
         {plants.map((plant) => {
           const window = firstWindow(plant);
@@ -85,7 +91,7 @@ export default async function Home({
           <p className="eyebrow">Seeded</p>
           <h1>Know what to sow, and when.</h1>
           <p className="lede">
-            Enter a US ZIP code or Canadian postal code. Seeded uses official 1991–2020 frost dates
+            Enter a city or ZIP code. Seeded uses official 1991–2020 frost dates
             to show sowing windows for {plantCount} plants.
           </p>
         </header>

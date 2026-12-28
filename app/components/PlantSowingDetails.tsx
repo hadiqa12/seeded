@@ -1,5 +1,5 @@
 import { FrostLabel } from "@/app/components/FrostLabel";
-import { formatMonthDay, formatWindowRange, windowLabel } from "@/lib/format";
+import { formatMonthDay, formatShortWindowRange, windowLabel } from "@/lib/format";
 import type { CalendarPlant, CalendarResult, WindowKind } from "@/lib/types";
 
 const TABLE_KINDS: WindowKind[] = ["indoorStart", "directSow", "transplant"];
@@ -54,7 +54,7 @@ export function PlantSowingDetails({
                   return (
                     <td key={kind}>
                       {window
-                        ? formatWindowRange(window.start, window.end, calendar.country)
+                        ? formatShortWindowRange(window.start, window.end)
                         : "—"}
                     </td>
                   );
@@ -66,7 +66,9 @@ export function PlantSowingDetails({
       ) : (
         <p className="help">
           {plant.plantStatus === "too-short"
-            ? "The frost-free season is too short for this plant here."
+            ? `The frost-free season is too short for this plant here${
+                calendar.seasonLengthDays != null ? ` (${calendar.seasonLengthDays} days)` : ""
+              }. Seeded does not invent a later date.`
             : "No sourced sowing window is available for this plant yet."}
         </p>
       )}

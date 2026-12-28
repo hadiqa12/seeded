@@ -32,6 +32,10 @@ export function compareIso(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+export function daysBetween(start: string, end: string): number {
+  return Math.round((parseIsoDate(end).getTime() - parseIsoDate(start).getTime()) / 86_400_000);
+}
+
 export function dateFromMonthDay(year: number, monthDay: string): string {
   const match = monthDay.match(MONTH_DAY);
   if (!match) {

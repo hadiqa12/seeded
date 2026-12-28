@@ -11,7 +11,7 @@ export type ParsedLocation =
 export function parseLocation(raw: string | null | undefined): ParsedLocation {
   const input = (raw ?? "").trim();
   if (!input) {
-    return { ok: false, error: "Enter a US ZIP code or Canadian postal code." };
+    return { ok: false, error: "Enter a city or ZIP code." };
   }
 
   const zipMatch = input.match(US_ZIP);
@@ -45,6 +45,6 @@ export function parseLocation(raw: string | null | undefined): ParsedLocation {
 
   return {
     ok: false,
-    error: "Enter a 5-digit US ZIP code or a full Canadian postal code.",
+    error: "Enter a city or ZIP code, or pick a suggestion from the list.",
   };
 }

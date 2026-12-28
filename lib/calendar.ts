@@ -1,6 +1,6 @@
 import plantsFile from "../data/plants.json";
 import windowsFile from "../data/species-windows.json";
-import { addDays, compareIso, seasonForDate } from "./dates";
+import { addDays, compareIso, daysBetween, seasonForDate } from "./dates";
 import { windowLabel } from "./format";
 import type {
   CalendarPlant,
@@ -111,6 +111,10 @@ export function buildCalendar(match: LocationMatch, today: string): CalendarResu
     stationDistanceKm: frost.stationDistanceKm,
     frostAvailable,
     seasonYear: season?.seasonYear ?? null,
+    seasonLengthDays:
+      season?.lastSpringFrostDate && season.firstFallFrostDate
+        ? daysBetween(season.lastSpringFrostDate, season.firstFallFrostDate)
+        : null,
     plants: plants.map((plant) =>
       computePlant(
         plant,

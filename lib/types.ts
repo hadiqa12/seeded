@@ -81,5 +81,6 @@ export type CalendarResult = {
   stationDistanceKm: number | null;
   frostAvailable: boolean;
   seasonYear: number | null;
+  seasonLengthDays: number | null;
   plants: CalendarPlant[];
 };
