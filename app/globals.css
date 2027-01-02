@@ -194,6 +194,23 @@ h1 {
   line-height: 1.1;
 }
 
+.place-zone {
+  display: inline-block;
+  margin-left: 0.65rem;
+  color: var(--leaf);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.place-code {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
 h2 {
   margin: 0;
   font-size: 1.35rem;
@@ -344,15 +361,15 @@ h2 {
   border: 0;
 }
 
-.frost-card dl,
-.frost-under-city dl {
+.frost-card > dl,
+.frost-under-city > dl {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.8rem;
   margin: 0.9rem 0 0;
 }
 
-.frost-under-city dl {
+.frost-under-city > dl {
   margin: 0;
 }
 
@@ -865,6 +882,78 @@ h1.plant-title .plant-sci {
   overflow-x: auto;
 }
 
+.sow-windows,
+.day-plant-list {
+  display: none;
+}
+
+.sow-window dt {
+  color: var(--muted);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.sow-window dd {
+  margin: 0;
+  color: var(--leaf);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.sow-windows-stacked {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  margin: 0.7rem 0 0;
+}
+
+.sow-windows-stacked .sow-window {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0;
+  border: 0;
+}
+
+.plant-card-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plant-card {
+  background: var(--day);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.95rem 1rem 1rem;
+}
+
+.plant-card-date {
+  margin: 0 0 0.55rem;
+  color: var(--leaf);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.plant-card .plant-title {
+  margin-top: 0.1rem;
+}
+
+.day-plant-list {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.day-plant-list li + li {
+  border-top: 1px solid var(--line);
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+}
+
 .sow-table {
   width: 100%;
   border-collapse: collapse;
@@ -948,6 +1037,90 @@ h1.plant-title .plant-sci {
   .navbar-actions {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .sow-table-desktop {
+    display: none;
+  }
+
+  .sow-windows {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0.55rem 0 0;
+  }
+
+  .sow-window {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.55rem 0;
+    border-bottom: 0;
+  }
+
+  .sow-window:last-child {
+    padding-bottom: 0.15rem;
+  }
+
+  .day-plant-list {
+    display: block;
+  }
+
+  .month-calendar,
+  .day-panel {
+    padding: 0.75rem 0.45rem;
+  }
+
+  .month-toolbar {
+    gap: 0.4rem;
+  }
+
+  .month-toolbar h2 {
+    font-size: 1.15rem;
+    text-align: center;
+  }
+
+  .month-nav {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.2rem;
+  }
+
+  .month-grid {
+    gap: 0.2rem;
+  }
+
+  .month-day {
+    min-height: 5.6rem;
+    padding: 0.4rem 0.18rem;
+  }
+
+  .month-day-number {
+    font-size: 1rem;
+  }
+
+  .month-day-count,
+  .frost-mark,
+  .custom-mark {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .month-day-count-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .month-day-count-num {
+    font-weight: 700;
+    color: var(--ink);
   }
 }
 

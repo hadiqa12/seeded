@@ -1,10 +1,9 @@
-import { FrostCard } from "@/app/components/FrostCard";
 import { LocationForm } from "@/app/components/LocationForm";
+import { PlaceHeader } from "@/app/components/PlaceHeader";
 import { SeedsPlanner } from "@/app/components/SeedsPlanner";
 import { TodaySync } from "@/app/components/TodaySync";
 import { buildCalendar } from "@/lib/calendar";
 import { isIsoDate, utcToday } from "@/lib/dates";
-import { formatPlace } from "@/lib/format";
 import { resolveLocation } from "@/lib/resolve";
 
 export default async function SeedsPage({
@@ -45,14 +44,11 @@ export default async function SeedsPage({
   return (
     <main className="page page-wide">
       <TodaySync code={code} today={params.today} />
-      <header className="hero compact">
-        <h1>{formatPlace(calendar.placeName, calendar.region)}</h1>
-        <FrostCard
-          calendar={calendar}
-          unavailableNote="Seeded found this place, but official 1991–2020 frost dates are not available from a nearby station. Sowing dates cannot be placed without them."
-        />
-        <p className="lede">Add seeds and Seeded will place them on their sowing dates.</p>
-      </header>
+      <PlaceHeader
+        calendar={calendar}
+        unavailableNote="Seeded found this place, but official 1991–2020 frost dates are not available from a nearby station. Sowing dates cannot be placed without them."
+        extra="Add seeds and Seeded will place them on their sowing dates."
+      />
       <LocationForm defaultCode={code} />
       <SeedsPlanner calendar={calendar} month={params.month} day={params.day} />
     </main>

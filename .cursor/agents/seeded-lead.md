@@ -13,7 +13,8 @@ When invoked:
 5. Stop. Do not scaffold, install packages, or implement.
 
 Default decision round:
-- `seeded-product`: confirm first-version scope
+- `seeded-ba`: requirements, acceptance checks
+- `seeded-product`: gardener jobs, MVP, priority, success criteria
 - `seeded-garden-data`: frost-date and crop-window approach
 - `seeded-gardener`: whether the sowing advice matches home-garden practice
 - `seeded-architect`: stack, calendar engine, location lookup

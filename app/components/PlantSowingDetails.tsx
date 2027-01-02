@@ -1,8 +1,7 @@
 import { FrostLabel } from "@/app/components/FrostLabel";
-import { formatMonthDay, formatShortWindowRange, windowLabel } from "@/lib/format";
-import type { CalendarPlant, CalendarResult, WindowKind } from "@/lib/types";
-
-const TABLE_KINDS: WindowKind[] = ["indoorStart", "directSow", "transplant"];
+import { SowWindows } from "@/app/components/SowWindows";
+import { formatMonthDay } from "@/lib/format";
+import type { CalendarPlant, CalendarResult } from "@/lib/types";
 
 export function PlantSowingDetails({
   plant,
@@ -36,33 +35,7 @@ export function PlantSowingDetails({
       )}
 
       {plant.windows.length > 0 ? (
-        <div className="sow-table-wrap">
-          <table className="sow-table">
-            <thead>
-              <tr>
-                {TABLE_KINDS.map((kind) => (
-                  <th key={kind} scope="col">
-                    {windowLabel(kind)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                {TABLE_KINDS.map((kind) => {
-                  const window = plant.windows.find((item) => item.kind === kind);
-                  return (
-                    <td key={kind}>
-                      {window
-                        ? formatShortWindowRange(window.start, window.end)
-                        : "—"}
-                    </td>
-                  );
-                })}
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <SowWindows plant={plant} />
       ) : (
         <p className="help">
           {plant.plantStatus === "too-short"

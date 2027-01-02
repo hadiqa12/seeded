@@ -1,18 +1,16 @@
 import Link from "next/link";
 import { CustomDayMarks } from "@/app/components/CustomDayMarks";
 import { DayCustomEntries } from "@/app/components/DayCustomEntries";
-import { FrostCard } from "@/app/components/FrostCard";
-import { FrostLabel } from "@/app/components/FrostLabel";
 import { LocationForm } from "@/app/components/LocationForm";
-import { PlantSowingDetails } from "@/app/components/PlantSowingDetails";
-import { PlantTitle } from "@/app/components/PlantTitle";
+import { PlaceHeader } from "@/app/components/PlaceHeader";
+import { DayPlantCard } from "@/app/components/DayPlantCard";
 import { TodaySync } from "@/app/components/TodaySync";
 import { WeatherIcon } from "@/app/components/WeatherIcon";
 import { WeatherStrip } from "@/app/components/WeatherStrip";
 import { buildCalendar } from "@/lib/calendar";
 import { lookupCoordinates } from "@/lib/coords";
 import { isIsoDate, utcToday } from "@/lib/dates";
-import { formatLongDate, formatPlace, formatShortWindowRange, windowLabel } from "@/lib/format";
+import { formatLongDate } from "@/lib/format";
 import {
   buildMonthGrid,
   defaultSelectedDay,
@@ -24,15 +22,13 @@ import {
   weekdayLabels,
 } from "@/lib/month";
 import { resolveLocation } from "@/lib/resolve";
-import type { CalendarPlant, WindowKind } from "@/lib/types";
+import type { CalendarPlant } from "@/lib/types";
 import {
   fetchMonthWeather,
   fetchTenDayForecast,
   weatherKindLabel,
   type DayWeather,
 } from "@/lib/weather";
-
-const TABLE_KINDS: WindowKind[] = ["indoorStart", "directSow", "transplant"];
 
 function queryString(values: Record<string, string | undefined>): string {
   const params = new URLSearchParams();
@@ -123,18 +119,11 @@ export default async function CalendarPage({
   return (
     <main className="page page-wide">
       <TodaySync code={code} today={params.today} />
-      <header className="hero compact">
-        <h1>{formatPlace(calendar.placeName, calendar.region)}</h1>
-        <FrostCard
-          calendar={calendar}
-          unavailableNote="Seeded found this place, but official 1991–2020 frost dates are not available from a nearby station. The calendar cannot place sowing dates without them."
-        />
-        <p className="lede">
-          {calendar.country === "US" ? `ZIP ${calendar.lookupCode}` : calendar.input}
-          {" · "}
-          What to sow on each date
-        </p>
-      </header>
+      <PlaceHeader
+        calendar={calendar}
+        unavailableNote="Seeded found this place, but official 1991–2020 frost dates are not available from a nearby station. The calendar cannot place sowing dates without them."
+        extra="What to sow on each date"
+      />
 
       <LocationForm defaultCode={code} />
 
@@ -149,6 +138,7 @@ export default async function CalendarPage({
               ...baseQuery,
               month: shiftMonth(month, -1),
             })}`}
+            scroll={false}
           >
             Previous month
           </Link>
@@ -159,6 +149,7 @@ export default async function CalendarPage({
               ...baseQuery,
               month: shiftMonth(month, 1),
             })}`}
+            scroll={false}
           >
             Next month
           </Link>
@@ -183,6 +174,7 @@ export default async function CalendarPage({
                   month,
                   day: cell.date,
                 })}`}
+                scroll={false}
                 className={[
                   "month-day",
                   cell.isToday ? "today" : "",
@@ -205,7 +197,8 @@ export default async function CalendarPage({
                 {cell.isFirstFallFrost ? <span className="frost-mark">First frost</span> : null}
                 {cell.sowings.length > 0 ? (
                   <span className="month-day-count">
-                    {cell.sowings.length} to sow
+                    <span className="month-day-count-num">{cell.sowings.length}</span>
+                    <span className="month-day-count-label"> to sow</span>
                   </span>
                 ) : (
                   <span className="month-day-count empty"> </span>
@@ -225,51 +218,16 @@ export default async function CalendarPage({
               : "Sowing windows need frost dates, so none are shown for this place."}
           </p>
         ) : (
-          <div className="sow-table-wrap">
-            <table className="sow-table day-sow-table">
-              <thead>
-                <tr>
-                  <th scope="col">Plant</th>
-                  {TABLE_KINDS.map((kind) => (
-                    <th key={kind} scope="col">
-                      {windowLabel(kind)}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {dayPlants.map((plant) => (
-                  <tr key={plant.id}>
-                    <td>
-                      <details className="day-plant">
-                        <summary>
-                          <PlantTitle
-                            displayName={plant.displayName}
-                            scientificName={plant.scientificName}
-                          />
-                          <FrostLabel frostSensitive={plant.frostSensitive} />
-                          {plant.windowStatus === "draft" ? (
-                            <span className="draft">Draft window</span>
-                          ) : null}
-                        </summary>
-                        <PlantSowingDetails plant={plant} calendar={calendar} />
-                      </details>
-                    </td>
-                    {TABLE_KINDS.map((kind) => {
-                      const window = plant.windows.find((item) => item.kind === kind);
-                      return (
-                        <td key={kind}>
-                          {window
-                            ? formatShortWindowRange(window.start, window.end)
-                            : "—"}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="plant-card-list">
+            {dayPlants.map((plant) => (
+              <li key={plant.id}>
+                <DayPlantCard
+                  plant={plant}
+                  dateLabel={formatLongDate(selectedDay, calendar.country)}
+                />
+              </li>
+            ))}
+          </ul>
         )}
         <DayCustomEntries location={calendar.lookupCode} date={selectedDay} />
       </section>

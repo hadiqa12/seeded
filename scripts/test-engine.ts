@@ -12,6 +12,7 @@ import { matchSeed } from "../lib/seeds.ts";
 import { resolveCityName, suggestLocations } from "../lib/suggest.ts";
 import { sowingsForDay } from "../lib/month.ts";
 import { resolveLocation } from "../lib/resolve.ts";
+import { lookupHardinessZone } from "../lib/zone.ts";
 import { parseForecast, parseMonthWeather, weatherCondition, weatherKind } from "../lib/weather.ts";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -50,8 +51,12 @@ assert(!empty.ok, "empty input should be rejected");
 const boston = resolveLocation("02108");
 assert(boston.ok, "Boston ZIP should resolve");
 if (!boston.ok) throw new Error("Boston ZIP should resolve");
+assert(lookupHardinessZone("US", "27591") === "8a", "Wendell ZIP 27591 should be USDA Zone 8a");
+assert(lookupHardinessZone("US", "02108") === "7a", "Boston ZIP 02108 should be USDA Zone 7a");
+assert(lookupHardinessZone("CA", "M5V") === null, "Canada should not invent a hardiness zone");
 
 const tomatoSpring = buildCalendar(boston.match, "2026-04-10");
+assert(tomatoSpring.hardinessZone === "7a", "Boston calendar should carry USDA Zone 7a");
 const tomato = tomatoSpring.plants.find((plant) => plant.id === "tomato-roma");
 assert(tomato, "tomato should be in the catalog");
 assert(tomato?.frostSensitive === true, "tomato should be frost-sensitive");

@@ -35,4 +35,4 @@ United States and Canada only, until a later decision expands coverage.
 
 ## Team
 
-Use the project subagents in `.cursor/agents/` and the skills in `.cursor/skills/`. `seeded-gardener` reviews sowing advice from 50+ years of home-garden practice. `seeded-builder` implements the approved first version. `seeded-qa` tests it.
+Use the project subagents in `.cursor/agents/` and the skills in `.cursor/skills/`. `seeded-product` is the product manager for gardener jobs, scope, and success criteria. `seeded-ba` keeps requirements and acceptance checks. `seeded-gardener` reviews sowing advice from 50+ years of home-garden practice. `seeded-builder` implements the approved first version. `seeded-qa` tests it.

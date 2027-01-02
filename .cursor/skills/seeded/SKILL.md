@@ -27,7 +27,8 @@ Seeded helps home gardeners sow on time. The first version takes a US ZIP or Can
 | Agent | Use for |
 | --- | --- |
 | `seeded-lead` | Decision rounds and collecting recommendations |
-| `seeded-product` | MVP, gardener jobs, success criteria |
+| `seeded-ba` | Requirements, acceptance checks |
+| `seeded-product` | Product manager: gardener jobs, MVP, priority, success criteria |
 | `seeded-architect` | Calendar engine, location lookup, data shape |
 | `seeded-designer` | Location-in / calendar-out UX and visual direction |
 | `seeded-garden-data` | Frost dates, plant windows, data sources |

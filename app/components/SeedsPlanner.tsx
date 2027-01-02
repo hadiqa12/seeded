@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { DayPlantCard } from "@/app/components/DayPlantCard";
 import { PlantTitle } from "@/app/components/PlantTitle";
-import { formatLongDate, formatShortWindowRange, windowLabel } from "@/lib/format";
+import { SowWindows } from "@/app/components/SowWindows";
+import { formatLongDate } from "@/lib/format";
 import {
   SEED_LIST_EVENT,
   SEED_LIST_KEY,
@@ -20,9 +22,7 @@ import {
   sowingsForDay,
   weekdayLabels,
 } from "@/lib/month";
-import type { CalendarPlant, CalendarResult, WindowKind } from "@/lib/types";
-
-const TABLE_KINDS: WindowKind[] = ["indoorStart", "directSow", "transplant"];
+import type { CalendarPlant, CalendarResult } from "@/lib/types";
 
 function readSeeds(): SavedSeed[] {
   return parseSeedListStore(window.localStorage.getItem(SEED_LIST_KEY));
@@ -190,31 +190,7 @@ export function SeedsPlanner({
                     ) : sample && sample.windows.length === 0 ? (
                       <p className="help">No sourced sowing window is available for this plant yet.</p>
                     ) : sample ? (
-                      <div className="sow-table-wrap">
-                        <table className="sow-table">
-                          <thead>
-                            <tr>
-                              {TABLE_KINDS.map((kind) => (
-                                <th key={kind} scope="col">
-                                  {windowLabel(kind)}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              {TABLE_KINDS.map((kind) => {
-                                const window = sample.windows.find((item) => item.kind === kind);
-                                return (
-                                  <td key={kind}>
-                                    {window ? formatShortWindowRange(window.start, window.end) : "—"}
-                                  </td>
-                                );
-                              })}
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
+                      <SowWindows plant={sample} />
                     ) : null}
                     {calendarPlants.length > 1 ? (
                       <p className="help">
@@ -242,6 +218,7 @@ export function SeedsPlanner({
                   ...baseQuery,
                   month: shiftMonth(currentMonth, -1),
                 })}`}
+                scroll={false}
               >
                 Previous month
               </Link>
@@ -252,6 +229,7 @@ export function SeedsPlanner({
                   ...baseQuery,
                   month: shiftMonth(currentMonth, 1),
                 })}`}
+                scroll={false}
               >
                 Next month
               </Link>
@@ -271,6 +249,7 @@ export function SeedsPlanner({
                       month: currentMonth,
                       day: cell.date,
                     })}`}
+                    scroll={false}
                     className={[
                       "month-day",
                       cell.isToday ? "today" : "",
@@ -286,7 +265,10 @@ export function SeedsPlanner({
                   >
                     <span className="month-day-number">{cell.day}</span>
                     {cell.sowings.length > 0 ? (
-                      <span className="month-day-count">{cell.sowings.length} to sow</span>
+                      <span className="month-day-count">
+                        <span className="month-day-count-num">{cell.sowings.length}</span>
+                        <span className="month-day-count-label"> to sow</span>
+                      </span>
                     ) : (
                       <span className="month-day-count empty"> </span>
                     )}
@@ -302,10 +284,13 @@ export function SeedsPlanner({
             {dayPlants.length === 0 ? (
               <p className="help">None of your seeds have a sowing window open on this date.</p>
             ) : (
-              <ul className="seed-day-list">
+              <ul className="plant-card-list">
                 {dayPlants.map((item) => (
                   <li key={item.id}>
-                    <PlantTitle displayName={item.displayName} scientificName={item.scientificName} />
+                    <DayPlantCard
+                      plant={item}
+                      dateLabel={formatLongDate(selectedDay, calendar.country)}
+                    />
                   </li>
                 ))}
               </ul>

@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import type { LocationSuggestion } from "@/lib/suggest";
 
 function localToday(): string {
@@ -19,7 +18,6 @@ export function LocationForm({
   defaultCode?: string;
   error?: string;
 }) {
-  const pathname = usePathname();
   const listId = useId();
   const [query, setQuery] = useState(defaultCode);
   const [code, setCode] = useState(defaultCode);
@@ -113,7 +111,7 @@ export function LocationForm({
   }
 
   return (
-    <form ref={formRef} className="location-form" action={pathname} method="get" onSubmit={onSubmit}>
+    <form ref={formRef} className="location-form" action="/calendar" method="get" onSubmit={onSubmit}>
       <label htmlFor="location-query">City or ZIP code</label>
       <div className="location-row">
         <div className="suggest-wrap">

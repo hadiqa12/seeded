@@ -51,7 +51,7 @@ export default async function PlantPage({
   const calendarEntry = calendarPlant(calendar, id);
   if (!calendarEntry) notFound();
 
-  const backHref = `/?code=${encodeURIComponent(calendar.input)}&today=${calendar.today}`;
+  const backHref = `/calendar?code=${encodeURIComponent(calendar.input)}&today=${calendar.today}`;
 
   return (
     <main className="page">

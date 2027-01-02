@@ -2,6 +2,7 @@ import plantsFile from "../data/plants.json";
 import windowsFile from "../data/species-windows.json";
 import { addDays, compareIso, daysBetween, seasonForDate } from "./dates";
 import { windowLabel } from "./format";
+import { lookupHardinessZone } from "./zone";
 import type {
   CalendarPlant,
   CalendarResult,
@@ -102,6 +103,7 @@ export function buildCalendar(match: LocationMatch, today: string): CalendarResu
     lookupCode: match.lookupCode,
     placeName: frost.placeName,
     region: frost.region,
+    hardinessZone: lookupHardinessZone(match.country, match.lookupCode),
     today,
     lastSpringFrost: frost.lastSpringFrost,
     firstFallFrost: frost.firstFallFrost,

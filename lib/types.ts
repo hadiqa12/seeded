@@ -72,6 +72,7 @@ export type CalendarResult = {
   lookupCode: string;
   placeName: string;
   region: string;
+  hardinessZone: string | null;
   today: string;
   lastSpringFrost: string | null;
   firstFallFrost: string | null;

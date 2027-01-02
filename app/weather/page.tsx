@@ -1,11 +1,10 @@
-import { FrostCard } from "@/app/components/FrostCard";
 import { LocationForm } from "@/app/components/LocationForm";
+import { PlaceHeader } from "@/app/components/PlaceHeader";
 import { TodaySync } from "@/app/components/TodaySync";
 import { WeatherStrip } from "@/app/components/WeatherStrip";
 import { buildCalendar } from "@/lib/calendar";
 import { lookupCoordinates } from "@/lib/coords";
 import { isIsoDate, utcToday } from "@/lib/dates";
-import { formatPlace } from "@/lib/format";
 import { resolveLocation } from "@/lib/resolve";
 import { fetchTenDayForecast } from "@/lib/weather";
 
@@ -51,14 +50,11 @@ export default async function WeatherPage({
   return (
     <main className="page page-wide">
       <TodaySync code={code} today={params.today} />
-      <header className="hero compact">
-        <h1>{formatPlace(calendar.placeName, calendar.region)}</h1>
-        <FrostCard
-          calendar={calendar}
-          unavailableNote="Seeded found this place, but official 1991–2020 frost dates are not available from a nearby station."
-        />
-        <p className="lede">10-day weather for this place</p>
-      </header>
+      <PlaceHeader
+        calendar={calendar}
+        unavailableNote="Seeded found this place, but official 1991–2020 frost dates are not available from a nearby station."
+        extra="10-day weather for this place"
+      />
       <LocationForm defaultCode={code} />
       <WeatherStrip forecast={forecast} country={calendar.country} />
     </main>
